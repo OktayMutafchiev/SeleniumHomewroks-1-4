@@ -1,6 +1,5 @@
 package pages.newRequestPage;
 
-import data.BasicInfoFromData;
 import data.LocationDetailsFromData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -46,7 +45,7 @@ public class NewRequestLocationDetailsPage extends FormPage<LocationDetailsFromD
     }
 
     @Override
-    public void submitForm () {
+    public void submitForm() {
         click(NEXT_BUTTON);
     }
 }

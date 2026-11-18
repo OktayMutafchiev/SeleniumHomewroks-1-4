@@ -3,6 +3,7 @@ package pages.newRequestPage;
 import data.AdditionalDetailsFromData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.FormPage;
 
@@ -30,4 +31,10 @@ public class NewRequestAdditionalDetailsPage extends FormPage<AdditionalDetailsF
         click(TERMS_BUTTON);
         return this;
     }
+    public void fileUpload() {
+        WebElement element = driver.findElement(By.cssSelector("input[type='file']#image-upload"));
+        String filePath = "C:\\Users\\Oktay\\Pictures\\pothole.png";
+        element.sendKeys(filePath);
+    }
+
 }

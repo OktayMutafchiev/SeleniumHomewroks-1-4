@@ -3,6 +3,7 @@ package pages;
 import base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class MyRequestsPage extends BasePage {
@@ -21,6 +22,13 @@ public class MyRequestsPage extends BasePage {
 
     public String getLatestRequestStatus() {
         return driver.findElement(FIRST_ROW_STATUS).getText();
+    }
+
+    public RequestDetailPage openLatestRequest() {
+        wait.until(
+                ExpectedConditions.elementToBeClickable(FIRST_ROW_TITLE)
+        ).click();
+        return new RequestDetailPage(driver, wait);
     }
 
     public MyRequestsPage(WebDriver driver, WebDriverWait wait) {

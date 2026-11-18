@@ -1,12 +1,13 @@
 package components;
 
+import base.BaseTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class Header {
+public class Header extends BaseTest {
     private static final By HEADER = By.cssSelector("[data-testid='cs-app-header']");
     private static final By DASHBOARD_LINK = By.cssSelector("[data-testid='cs-nav-dashboard']");
     private static final By RESOLVED_CASES_LINK = By.cssSelector("[data-testid='cs-nav-resolved-cases']");
