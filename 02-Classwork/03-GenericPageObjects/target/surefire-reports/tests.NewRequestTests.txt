@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: tests.NewRequestTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.196 s <<< FAILURE! -- in tests.NewRequestTests
+tests.NewRequestTests.createHighPriorityRequest -- Time elapsed: 1.193 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebDriver.get(String)" because "this.driver" is null
+	at pages.LoginPage.open(LoginPage.java:25)
+	at tests.NewRequestTests.setupTest(NewRequestTests.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

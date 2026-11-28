@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: tests.LoginTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 5.187 s <<< FAILURE! -- in tests.LoginTests
+tests.LoginTests.wrongPasswordShowsError -- Time elapsed: 4.298 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebDriver.get(String)" because "this.driver" is null
+	at pages.LoginPage.open(LoginPage.java:25)
+	at tests.LoginTests.openLoginPage(LoginTests.java:21)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+tests.LoginTests.citizenLogsInSuccessfully -- Time elapsed: 0.865 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.openqa.selenium.WebDriver.get(String)" because "this.driver" is null
+	at pages.LoginPage.open(LoginPage.java:25)
+	at tests.LoginTests.openLoginPage(LoginTests.java:21)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
