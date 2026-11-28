@@ -8,8 +8,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class MyRequestsPage extends BasePage {
 
-    private static final By FIRST_ROW_TITLE = By.xpath("(//*[@data-field='title'])[2]");
-    private static final By FIRST_ROW_PRIORITY = By.xpath("(//*[@data-field='priority'])[2]");
+    private static final By FIRST_ROW =
+            By.cssSelector(".MuiDataGrid-row");
+
+    private static final By FIRST_ROW_TITLE =
+            By.cssSelector(".MuiDataGrid-row:first-child [data-field='title']");    private static final By FIRST_ROW_PRIORITY = By.xpath("(//*[@data-field='priority'])[2]");
     private static final By FIRST_ROW_STATUS = By.xpath("(//*[@data-field='status'])[2]");
 
     public String getLatestRequestTitle() {
@@ -25,9 +28,8 @@ public class MyRequestsPage extends BasePage {
     }
 
     public RequestDetailPage openLatestRequest() {
-        wait.until(
-                ExpectedConditions.elementToBeClickable(FIRST_ROW_TITLE)
-        ).click();
+        var firstRow = wait.until(ExpectedConditions.visibilityOfElementLocated(FIRST_ROW));
+        firstRow.click();
         return new RequestDetailPage(driver, wait);
     }
 

@@ -17,6 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
+import java.util.Map;
 
 public abstract class BaseTest {
     protected static final String BASE_URL = "http://localhost:5173";
@@ -34,9 +35,11 @@ public abstract class BaseTest {
     @BeforeEach
     void setUp() {
         ChromeOptions options = new ChromeOptions();
-       //options.addArguments("--headless");
+        //options.addArguments("--headless");
         options.addArguments("--disable-notifications");
-        options.addArguments("--disable-features=PasswordLeakDetection");
+        // Disable password manager leak detection to avoid popups during tests!
+        options.setExperimentalOption("prefs", Map.of("profile.password_manager_leak_detection", false));
+
 
 
         // Wide enough for the desktop header (narrow windows show the mobile drawer instead).

@@ -6,6 +6,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import pages.newRequestPage.NewRequestBasicInfoPage;
 
 public class Header extends BaseTest {
     private static final By HEADER = By.cssSelector("[data-testid='cs-app-header']");
@@ -13,7 +14,7 @@ public class Header extends BaseTest {
     private static final By RESOLVED_CASES_LINK = By.cssSelector("[data-testid='cs-nav-resolved-cases']");
     private static final By RANKLIST_LINK = By.cssSelector("[data-testid='cs-nav-ranklist']");
     private static final By MY_REQUESTS_LINK = By.cssSelector("[data-testid='cs-nav-my-requests']");
-    private static final By NEW_REQUEST_LINK = By.cssSelector("[data-testid='cs-nav-new-request']");
+    private static final By NEW_REQUEST_LINK = By.xpath("//a[@data-testid='cs-nav-new-request']");
     private static final By USER_MENU_BUTTON = By.cssSelector("[data-testid='cs-user-menu-button']");
     private static final By USER_ROLE = By.cssSelector("[data-testid='cs-user-menu'] .MuiChip-label");
     private static final By LOGOUT = By.cssSelector("[data-testid='cs-user-menu-logout']");
@@ -46,8 +47,9 @@ public class Header extends BaseTest {
         click(MY_REQUESTS_LINK);
     }
 
-    public void openNewRequest() {
+    public NewRequestBasicInfoPage openNewRequest() {
         click(NEW_REQUEST_LINK);
+        return new NewRequestBasicInfoPage(driver, wait);
     }
 
     public String getUserRole() {

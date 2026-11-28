@@ -24,7 +24,10 @@ public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
     }
 
     public NewRequestBasicInfoPage inputRequestTitle(String title) {
-        driver.findElement(REQUEST_TITLE_FIELD).sendKeys(title);
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(REQUEST_TITLE_FIELD)
+        ).sendKeys(title);
+
         return this;
     }
 

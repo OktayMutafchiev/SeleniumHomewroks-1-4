@@ -190,7 +190,7 @@ public class NewRequestTests extends BaseTest {
 
         var basicInfo = new BasicInfoFromData(
                 "Issue Title - Pothole picture attached",
-                "This is a high priority request for something happened on the road",
+                "This is a high priority request with picture of pothole attached",
                 "11/15/2026",
                 "Roads & Infrastructure",
                 "High",
