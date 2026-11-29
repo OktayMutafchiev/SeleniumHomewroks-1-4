@@ -122,10 +122,8 @@ public class RequestDetailTests extends BaseTest {
 
         requestDetailPage.addComment(comment);
 
-        // Презареждаме страницата
         driver.navigate().refresh();
 
-        // Проверяваме дали коментарът е запазен
         Assertions.assertTrue(
                 requestDetailPage.isCommentDisplayed(comment),
                 "The comment was not saved after page refresh."
