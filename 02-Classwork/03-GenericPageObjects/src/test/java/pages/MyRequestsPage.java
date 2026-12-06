@@ -10,17 +10,16 @@ import java.util.List;
 
 public class MyRequestsPage extends BasePage {
 
-    //    private static final By FIRST_ROW_TITLE = By.xpath("(//*[@data-field='title'])[2]");
+//    private static final By FIRST_ROW_TITLE = By.xpath("(//*[@data-field='title'])[2]");
 //    private static final By FIRST_ROW_PRIORITY = By.xpath("(//*[@data-field='priority'])[2]");
 //    private static final By FIRST_ROW_STATUS = By.xpath("(//*[@data-field='status'])[2]");
-    private static final By TABLE_ROWS = By.xpath("//div[@role='row'][@data-rowindex]");
-    //public static final String ROWS_LOCATOR_BY_FIELD_NAME = ".//div[@fieldName='%s']";
-    public static final String ROWS_LOCATOR_BY_FIELD_NAME = ".//*[@data-field='%s']";
+//    private static final By TABLE_ROWS = By.xpath("//div[@role='row'][@data-rowindex]");
+      public static final String ROWS_LOCATOR_BY_FIELD_NAME = ".//div[@fieldName='%s']";
 
-    //    public WebElement getRowByIndex(int index) {
+//   public WebElement getRowByIndex(int index) {
 //        List<WebElement> elementsFound = driver.findElements(By.xpath(TABLE_ROWS + "[%s]".formatted(index)));
 //        return elementsFound.stream().findFirst().orElseThrow();
-//    }
+//   }
     public WebElement getRowByIndex(int index) {
         By rowLocator = By.xpath(
                 "(//div[@role='row'][@data-rowindex])[" + (index + 1) + "]"
